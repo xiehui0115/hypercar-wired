@@ -11,6 +11,10 @@ jobs:
     timeout-minutes: 55
     steps:
       - uses: actions/checkout@v4
+      - name: Overlay merged source
+        run: |
+          unzip -o merged-source.zip -x '.github/*'
+          rm -f merged-source.zip
       - uses: actions/setup-java@v4
         with:
           distribution: temurin
